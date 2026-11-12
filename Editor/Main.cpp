@@ -1,6 +1,9 @@
+#if defined(_WIN32) || defined(_WIN64)
 #include <Windows.h>
-#include <iostream>
 #include <tchar.h>
+#endif
+
+#include <iostream>
 #include <stdexcept>
 #include <nfd.hpp>
 #include <fstream>

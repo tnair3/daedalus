@@ -46,6 +46,11 @@ namespace Daedalus {
 
         vkCreateInstance(&instanceInfo, nullptr, &m_GraphicsContext.Instance);
 
+        if (vkCreateInstance(&instanceInfo, nullptr, &m_GraphicsContext.Instance) != VK_SUCCESS || m_GraphicsContext.Instance == VK_NULL_HANDLE)
+        {
+            throw std::runtime_error("Vulkan Bootstrap Error: Failed to create Vulkan instance!");
+        }
+
         if (glfwCreateWindowSurface(m_GraphicsContext.Instance, window, nullptr, &m_GraphicsContext.pSurface) != VK_SUCCESS)
         {
             throw std::runtime_error("Vulkan Bootstrap Error: Failed to create window surface.");
