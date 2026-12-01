@@ -1,0 +1,46 @@
+name: Lint
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  cpp-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install clang-format
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-format
+
+      - name: Check C++ formatting
+        run: |
+          find Engine Editor Include -type f \( -name "*.cpp" -o -name "*.h" -o -name "*.hpp" \) \
+            -exec clang-format --dry-run --Werror {} +
+
+  dotnet-lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Launcher
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore DaedalusLauncher.csproj
+
+      - name: Check C# formatting
+        run: dotnet format DaedalusLauncher.csproj --verify-no-changes --no-restore
