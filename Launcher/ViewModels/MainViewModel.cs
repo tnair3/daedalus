@@ -13,14 +13,14 @@ public partial class MainViewModel : ViewModelBase
         Assembly.GetExecutingAssembly()
             .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
             .InformationalVersion ?? "1.0.0";
-    
+
     private ProjectsViewModel Projects { get; } = new();
     private InstallationsViewModel Installations { get; } = new();
     private LearnViewModel Learn { get; } = new();
     private AboutViewModel About { get; } = new();
     private ReportViewModel Report { get; } = new();
     private SettingsViewModel Settings { get; } = new();
-    
+
     [ObservableProperty] private ViewModelBase _currentPage;
     [ObservableProperty] private TabType _selectedTab;
 

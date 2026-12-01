@@ -15,7 +15,7 @@ public partial class InstallationsViewModel : ViewModelBase
     private const string RemoteUrl = "https://raw.githubusercontent.com/tnair3/Daedalus/main/Maintenance/versions.json";
     private static readonly HttpClient HttpClient = new();
     private static string LocalPath => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "release.json");
-    
+
     [ObservableProperty] private string _launcherVersion = "Loading...";
     [ObservableProperty] private UpdateStatus _launcherUpdateStatus;
     [ObservableProperty] private string _editorVersion = "Loading...";
@@ -26,12 +26,13 @@ public partial class InstallationsViewModel : ViewModelBase
     [ObservableProperty] private UpdateStatus _booksUpdateStatus;
     [ObservableProperty] private string _status = "Loading...";
     [ObservableProperty] private bool _serverReached = true;
-    
-    [ObservableProperty] [NotifyPropertyChangedFor(nameof(SelectedModuleName))] private ModuleType _selectedModule;
+
+    [ObservableProperty][NotifyPropertyChangedFor(nameof(SelectedModuleName))] private ModuleType _selectedModule;
     [ObservableProperty] private string _selectedModuleVersion;
     [ObservableProperty] private UpdateStatus _selectedModuleUpdateStatus;
     [ObservableProperty] private string _selectedModuleDescription;
-    [ObservableProperty] private ObservableCollection<string> _selectedModuleChangelog =
+    [ObservableProperty]
+    private ObservableCollection<string> _selectedModuleChangelog =
     [
         "Placeholder changelog text",
         "Placeholder changelog text",
@@ -41,10 +42,10 @@ public partial class InstallationsViewModel : ViewModelBase
     public string SelectedModuleName => SelectedModule switch
     {
         ModuleType.Launcher => "Daedalus Launcher",
-        ModuleType.Editor   => "Project Editor",
-        ModuleType.Engine   => "Daedalus Engine",
-        ModuleType.Books    => "Application Documentation",
-        _                   => "Unknown Module"
+        ModuleType.Editor => "Project Editor",
+        ModuleType.Engine => "Daedalus Engine",
+        ModuleType.Books => "Application Documentation",
+        _ => "Unknown Module"
     };
 
     public InstallationsViewModel()
@@ -68,9 +69,9 @@ public partial class InstallationsViewModel : ViewModelBase
                 Modules = new VersionsManifest
                 {
                     Launcher = new ModuleInfo { Name = "Launcher", Version = "1.0.0-alpha.1", InstallPath = "../Launcher" },
-                    Editor   = new ModuleInfo { Name = "Editor", Version = "1.0.0-alpha.1", InstallPath = "../Editor" },
-                    Engine   = new ModuleInfo { Name = "Engine", Version = "1.0.0-alpha.1", InstallPath = "../Engine" },
-                    Books    = new ModuleInfo { Name = "Books", Version = "0000-00-00", InstallPath = "../Books" }
+                    Editor = new ModuleInfo { Name = "Editor", Version = "1.0.0-alpha.1", InstallPath = "../Editor" },
+                    Engine = new ModuleInfo { Name = "Engine", Version = "1.0.0-alpha.1", InstallPath = "../Engine" },
+                    Books = new ModuleInfo { Name = "Books", Version = "0000-00-00", InstallPath = "../Books" }
                 }
             };
 

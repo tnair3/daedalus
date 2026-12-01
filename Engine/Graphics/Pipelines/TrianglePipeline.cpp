@@ -9,7 +9,8 @@ namespace Daedalus {
     {
         std::ifstream file(filename, std::ios::ate | std::ios::binary);
 
-        if (!file.is_open()) {
+        if (!file.is_open())
+        {
             std::cerr << "Failed to open shader file: " << filename << std::endl;
             return {};
         }
@@ -33,7 +34,8 @@ namespace Daedalus {
         };
 
         VkShaderModule shaderModule;
-        if (vkCreateShaderModule(device, &createInfo, nullptr, &shaderModule) != VK_SUCCESS) {
+        if (vkCreateShaderModule(device, &createInfo, nullptr, &shaderModule) != VK_SUCCESS)
+        {
             return VK_NULL_HANDLE;
         }
 
@@ -45,14 +47,16 @@ namespace Daedalus {
         auto vertShaderCode = ReadFile("../engine/shaders/triangle.vert.spv");
         auto fragShaderCode = ReadFile("../engine/shaders/triangle.frag.spv");
 
-        if (vertShaderCode.empty() || fragShaderCode.empty()) {
+        if (vertShaderCode.empty() || fragShaderCode.empty())
+        {
             return false;
         }
 
         VkShaderModule vertShaderModule = CreateShaderModule(device, vertShaderCode);
         VkShaderModule fragShaderModule = CreateShaderModule(device, fragShaderCode);
 
-        if (vertShaderModule == VK_NULL_HANDLE || fragShaderModule == VK_NULL_HANDLE) {
+        if (vertShaderModule == VK_NULL_HANDLE || fragShaderModule == VK_NULL_HANDLE)
+        {
             return false;
         }
 
@@ -96,7 +100,7 @@ namespace Daedalus {
         };
 
         VkRect2D scissor = {
-            .offset = {.x = 0, .y = 0},
+            .offset = { .x = 0, .y = 0 },
             .extent = extent
         };
 
@@ -156,7 +160,8 @@ namespace Daedalus {
             .pushConstantRangeCount = 0
         };
 
-        if (vkCreatePipelineLayout(device, &pipelineLayoutInfo, nullptr, &m_PipelineLayout) != VK_SUCCESS) {
+        if (vkCreatePipelineLayout(device, &pipelineLayoutInfo, nullptr, &m_PipelineLayout) != VK_SUCCESS)
+        {
             vkDestroyShaderModule(device, fragShaderModule, nullptr);
             vkDestroyShaderModule(device, vertShaderModule, nullptr);
             return false;
@@ -204,7 +209,7 @@ namespace Daedalus {
         vkCmdSetViewport(commandBuffer, 0, 1, &viewport);
 
         VkRect2D scissor = {
-            .offset = {.x = 0, .y = 0},
+            .offset = { .x = 0, .y = 0 },
             .extent = extent
         };
         vkCmdSetScissor(commandBuffer, 0, 1, &scissor);
@@ -214,12 +219,14 @@ namespace Daedalus {
 
     void TrianglePipeline::Cleanup(VkDevice device)
     {
-        if (m_Pipeline != VK_NULL_HANDLE) {
+        if (m_Pipeline != VK_NULL_HANDLE)
+        {
             vkDestroyPipeline(device, m_Pipeline, nullptr);
             m_Pipeline = VK_NULL_HANDLE;
         }
 
-        if (m_PipelineLayout != VK_NULL_HANDLE) {
+        if (m_PipelineLayout != VK_NULL_HANDLE)
+        {
             vkDestroyPipelineLayout(device, m_PipelineLayout, nullptr);
             m_PipelineLayout = VK_NULL_HANDLE;
         }

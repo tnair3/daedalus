@@ -11,14 +11,14 @@ public partial class LearnView : UserControl
     {
         InitializeComponent();
     }
-    
+
     private void OnPointerWheelChanged(object? sender, PointerWheelEventArgs e)
     {
         if (sender is ScrollViewer scrollViewer)
         {
             var scrollStep = 50.0;
             var newOffset = scrollViewer.Offset.X - (e.Delta.Y * scrollStep);
-            
+
             scrollViewer.Offset = new Avalonia.Vector(newOffset, 0);
             e.Handled = true;
         }

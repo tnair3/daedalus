@@ -12,7 +12,7 @@ public partial class ProjectsView : UserControl
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
     }
-    
+
     private void OnDataContextChanged(object? sender, EventArgs e)
     {
         if (DataContext is ProjectsViewModel vm)

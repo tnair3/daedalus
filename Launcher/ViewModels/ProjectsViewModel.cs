@@ -19,11 +19,11 @@ namespace DaedalusLauncher.ViewModels;
 public partial class ProjectsViewModel : ViewModelBase
 {
     private static string LocalPath => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "projects.json");
-    
+
     [ObservableProperty] private ObservableCollection<ProjectInfo> _projects = new();
     [ObservableProperty] private ObservableCollection<ProjectInfo> _filteredProjects = new();
     [ObservableProperty] private string _searchQuery = string.Empty;
-    
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsSortedByName))]
     [NotifyPropertyChangedFor(nameof(IsSortedByEngine))]
@@ -34,7 +34,7 @@ public partial class ProjectsViewModel : ViewModelBase
     public bool IsSortedByName => SortBy == ProjectsSortBy.Name;
     public bool IsSortedByEngine => SortBy == ProjectsSortBy.Engine;
     public bool IsSortedByModified => SortBy == ProjectsSortBy.LastModified;
-    
+
     [ObservableProperty] private bool _isCreatingProject;
     [ObservableProperty] private CreateProjectViewModel? _createProjectViewModel;
 
@@ -53,7 +53,7 @@ public partial class ProjectsViewModel : ViewModelBase
             }
         });
     }
-    
+
     public async Task LoadProjects()
     {
         try
@@ -197,7 +197,7 @@ public partial class ProjectsViewModel : ViewModelBase
         CreateProjectViewModel = createProjectVm;
         IsCreatingProject = true;
     }
-    
+
     [RelayCommand]
     private static void LaunchProject(ProjectInfo? project)
     {
@@ -206,7 +206,7 @@ public partial class ProjectsViewModel : ViewModelBase
             Debug.WriteLine("Project not found");
             return;
         }
-        
+
         string launcherDirectory = AppDomain.CurrentDomain.BaseDirectory;
         string editorExePath = Path.Combine(launcherDirectory, "../editor/EditorApp.exe");
 
@@ -219,7 +219,7 @@ public partial class ProjectsViewModel : ViewModelBase
                 WorkingDirectory = Path.GetDirectoryName(editorExePath),
                 UseShellExecute = true
             });
-            
+
             Environment.Exit(0);
         }
 
@@ -228,7 +228,7 @@ public partial class ProjectsViewModel : ViewModelBase
             Debug.WriteLine("EditorApp executable not found");
         }
     }
-    
+
     partial void OnSearchQueryChanged(string value)
     {
         UpdateProjectList(Projects);

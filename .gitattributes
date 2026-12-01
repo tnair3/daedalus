@@ -1,4 +1,4 @@
-* text=auto
+* text=auto eol=lf
 
 # Exclude third-party C++ dependencies
 ThirdParty/** linguist-vendored
@@ -12,3 +12,9 @@ ThirdParty/** linguist-vendored
 
 *.vert text working-tree-encoding=UTF-8 eol=lf diff=glsl
 *.frag text working-tree-encoding=UTF-8 eol=lf diff=glsl
+
+*.png  binary
+*.ico  binary
+*.ttf  binary
+*.exe  binary
+*.dll  binary

@@ -14,12 +14,12 @@ public partial class LearnViewModel : ViewModelBase
 {
     public ObservableCollection<BookViewModel> ApplicationBooks { get; } = new();
     public ObservableCollection<BookViewModel> SoftwareBooks { get; } = new();
-    
+
     public LearnViewModel()
     {
         _ = LoadLibraryAsync();
     }
-    
+
     public async Task LoadLibraryAsync()
     {
         Dispatcher.UIThread.Post(() =>
@@ -33,7 +33,7 @@ public partial class LearnViewModel : ViewModelBase
         await Task.Run(() =>
         {
             if (!Directory.Exists(booksRoot)) return;
-            
+
             var bookFolders = Directory.GetDirectories(booksRoot, "*", SearchOption.AllDirectories);
             var allBooks = new List<BookViewModel>();
 

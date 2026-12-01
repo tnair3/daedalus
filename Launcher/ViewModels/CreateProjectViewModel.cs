@@ -17,7 +17,7 @@ namespace DaedalusLauncher.ViewModels;
 public partial class CreateProjectViewModel : ViewModelBase
 {
     public event Action<bool>? CloseRequested;
-    
+
     [ObservableProperty] private string _projectName;
     [ObservableProperty] private string _projectPath;
     [ObservableProperty] private string _projectAuthor;
@@ -26,7 +26,7 @@ public partial class CreateProjectViewModel : ViewModelBase
     [ObservableProperty] private string _selectedDotNetVersion;
     [ObservableProperty] private string _selectedRenderApi;
     [ObservableProperty] private string _selectedResolution;
-    [ObservableProperty] [NotifyPropertyChangedFor(nameof(IsResolutionEditable))] private string _selectedWindowMode;
+    [ObservableProperty][NotifyPropertyChangedFor(nameof(IsResolutionEditable))] private string _selectedWindowMode;
 
     public List<string> AvailableTemplates { get; } = ["Minimal Console Core", "2D Blank Canvas", "3D Blank Canvas"];
     public List<string> AvailableDotNetVersions { get; } = [".NET 8.0", ".NET 9.0"];
@@ -123,7 +123,7 @@ public partial class CreateProjectViewModel : ViewModelBase
 
             string jsonContent = JsonSerializer.Serialize(newProjectManifest, options);
             await File.WriteAllTextAsync(projectFilePath, jsonContent);
-            
+
             string localPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "projects.json");
 
             var newProject = new ProjectInfo

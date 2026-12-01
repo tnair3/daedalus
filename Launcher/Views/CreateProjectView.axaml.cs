@@ -12,22 +12,22 @@ public partial class CreateProjectView : UserControl
     {
         InitializeComponent();
     }
-    
+
     private async void SelectFolderButton_Click(object? sender, RoutedEventArgs e)
     {
         var topLevel = TopLevel.GetTopLevel(this);
         if (topLevel == null) return;
-        
+
         IReadOnlyList<IStorageFolder> folders = await topLevel.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
         {
             Title = "Select Project Directory",
             AllowMultiple = false
         });
-        
+
         if (folders.Count > 0)
         {
             string selectedPath = folders[0].Path.LocalPath;
-            
+
             if (DataContext is CreateProjectViewModel vm)
             {
                 vm.ProjectPath = selectedPath;

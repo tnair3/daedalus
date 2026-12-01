@@ -40,7 +40,7 @@ namespace Daedalus {
         instanceInfo.enabledExtensionCount = glfwExtensionCount;
         instanceInfo.ppEnabledExtensionNames = glfwExtensions;
 
-        const char* validationLayers[] = {"VK_LAYER_KHRONOS_validation"};
+        const char* validationLayers[] = { "VK_LAYER_KHRONOS_validation" };
         instanceInfo.enabledLayerCount = 1;
         instanceInfo.ppEnabledLayerNames = validationLayers;
 
@@ -86,7 +86,7 @@ namespace Daedalus {
         };
 
         // Enable KHR Swapchain extension explicitly
-        const char* deviceExtensions[] = {VK_KHR_SWAPCHAIN_EXTENSION_NAME};
+        const char* deviceExtensions[] = { VK_KHR_SWAPCHAIN_EXTENSION_NAME };
 
         VkDeviceCreateInfo deviceInfo = {
             .sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO,
@@ -149,8 +149,7 @@ namespace Daedalus {
                 .baseMipLevel = 0,
                 .levelCount = 1,
                 .baseArrayLayer = 0,
-                .layerCount = 1
-            }
+                .layerCount = 1 }
         };
 
         if (vkCreateImageView(m_GraphicsContext.Device, &imageViewInfo, nullptr, &m_OffscreenTarget.ImageView) != VK_SUCCESS)
@@ -248,17 +247,17 @@ namespace Daedalus {
 
         // Create Descriptor Pool
         VkDescriptorPoolSize descriptorPoolSize[] = {
-            {.type = VK_DESCRIPTOR_TYPE_SAMPLER, .descriptorCount = 1000},
-            {.type = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, .descriptorCount = 1000},
-            {.type = VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, .descriptorCount = 1000},
-            {.type = VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, .descriptorCount = 1000},
-            {.type = VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER, .descriptorCount = 1000},
-            {.type = VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER, .descriptorCount = 1000},
-            {.type = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, .descriptorCount = 1000},
-            {.type = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, .descriptorCount = 1000},
-            {.type = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, .descriptorCount = 1000},
-            {.type = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC, .descriptorCount = 1000},
-            {.type = VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT, .descriptorCount = 1000}
+            { .type = VK_DESCRIPTOR_TYPE_SAMPLER, .descriptorCount = 1000 },
+            { .type = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, .descriptorCount = 1000 },
+            { .type = VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, .descriptorCount = 1000 },
+            { .type = VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, .descriptorCount = 1000 },
+            { .type = VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER, .descriptorCount = 1000 },
+            { .type = VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER, .descriptorCount = 1000 },
+            { .type = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, .descriptorCount = 1000 },
+            { .type = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, .descriptorCount = 1000 },
+            { .type = VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, .descriptorCount = 1000 },
+            { .type = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC, .descriptorCount = 1000 },
+            { .type = VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT, .descriptorCount = 1000 }
         };
 
         VkDescriptorPoolCreateInfo descriptorPoolInfo = {
@@ -337,8 +336,7 @@ namespace Daedalus {
             m_OffscreenTarget.Image,
             VK_FORMAT_R8G8B8A8_UNORM,
             VK_IMAGE_LAYOUT_UNDEFINED,
-            VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL
-        );
+            VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
 
         // Create Swapchain
         VkSwapchainCreateInfoKHR swapchainInfo = {
@@ -380,8 +378,7 @@ namespace Daedalus {
                     .baseMipLevel = 0,
                     .levelCount = 1,
                     .baseArrayLayer = 0,
-                    .layerCount = 1
-                }
+                    .layerCount = 1 }
             };
 
             vkCreateImageView(m_GraphicsContext.Device, &viewInfo, nullptr, &m_GraphicsContext.SwapchainImageViews[i]);
@@ -436,8 +433,7 @@ namespace Daedalus {
             .framebuffer = m_OffscreenTarget.Framebuffer,
             .renderArea = {
                 .offset = { .x = 0, .y = 0 },
-                .extent = m_OffscreenTarget.Extent
-            },
+                .extent = m_OffscreenTarget.Extent },
             .clearValueCount = 1,
             .pClearValues = &clearColor
         };
@@ -504,8 +500,14 @@ namespace Daedalus {
         if (m_OffscreenTarget.ImageView) vkDestroyImageView(m_GraphicsContext.Device, m_OffscreenTarget.ImageView, nullptr);
         if (m_OffscreenTarget.Image != VK_NULL_HANDLE && m_OffscreenTarget.Allocation != VK_NULL_HANDLE) { vmaDestroyImage(m_Allocator, m_OffscreenTarget.Image, m_OffscreenTarget.Allocation); }
 
-        for (auto framebuffer : m_GraphicsContext.Framebuffers) { if (framebuffer) vkDestroyFramebuffer(m_GraphicsContext.Device, framebuffer, nullptr); }
-        for (auto imageView : m_GraphicsContext.SwapchainImageViews) { if (imageView) vkDestroyImageView(m_GraphicsContext.Device, imageView, nullptr); }
+        for (auto framebuffer : m_GraphicsContext.Framebuffers)
+        {
+            if (framebuffer) vkDestroyFramebuffer(m_GraphicsContext.Device, framebuffer, nullptr);
+        }
+        for (auto imageView : m_GraphicsContext.SwapchainImageViews)
+        {
+            if (imageView) vkDestroyImageView(m_GraphicsContext.Device, imageView, nullptr);
+        }
 
         m_GraphicsContext.Framebuffers.clear();
         m_GraphicsContext.SwapchainImageViews.clear();
@@ -601,8 +603,7 @@ namespace Daedalus {
                     .baseMipLevel = 0,
                     .levelCount = 1,
                     .baseArrayLayer = 0,
-                    .layerCount = 1
-                }
+                    .layerCount = 1 }
             };
 
             vkCreateImageView(m_GraphicsContext.Device, &viewInfo, nullptr, &m_GraphicsContext.SwapchainImageViews[i]);
@@ -659,8 +660,7 @@ namespace Daedalus {
                 .baseMipLevel = 0,
                 .levelCount = 1,
                 .baseArrayLayer = 0,
-                .layerCount = 1
-            }
+                .layerCount = 1 }
         };
 
         VkPipelineStageFlags sourceStage = VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
@@ -678,8 +678,7 @@ namespace Daedalus {
             0,
             0, nullptr,
             0, nullptr,
-            1, &barrier
-        );
+            1, &barrier);
 
         vkEndCommandBuffer(commandBuffer);
 

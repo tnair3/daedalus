@@ -99,8 +99,7 @@ namespace Editor {
             .PipelineInfoMain = {
                 .RenderPass = graphicsContext.RenderPass,
                 .Subpass = 0,
-                .MSAASamples = VK_SAMPLE_COUNT_1_BIT
-            },
+                .MSAASamples = VK_SAMPLE_COUNT_1_BIT },
             .Allocator = nullptr
         };
 
@@ -167,8 +166,7 @@ namespace Editor {
             UINT64_MAX,
             VK_NULL_HANDLE,
             graphicsContext.AcquireFence,
-            &imageIndex
-        );
+            &imageIndex);
 
         if (result == VK_ERROR_OUT_OF_DATE_KHR)
         {
@@ -191,7 +189,7 @@ namespace Editor {
 
         vkBeginCommandBuffer(m_ImGuiCommandBuffer, &beginInfo);
 
-        VkClearValue clearColor = { .color = { .float32 = {0.1f, 0.1f, 0.1f, 1.0f} } };
+        VkClearValue clearColor = { .color = { .float32 = { 0.1f, 0.1f, 0.1f, 1.0f } } };
 
         VkRenderPassBeginInfo rpInfo = {
             .sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO,
@@ -199,8 +197,7 @@ namespace Editor {
             .framebuffer = graphicsContext.Framebuffers[imageIndex],
             .renderArea = {
                 .offset = { .x = 0, .y = 0 },
-                .extent = graphicsContext.SwapchainExtent
-            },
+                .extent = graphicsContext.SwapchainExtent },
             .clearValueCount = 1,
             .pClearValues = &clearColor
         };
@@ -227,7 +224,7 @@ namespace Editor {
             .pSwapchains = &graphicsContext.Swapchain,
             .pImageIndices = &imageIndex
         };
-        
+
         result = vkQueuePresentKHR(graphicsContext.GraphicsQueue, &presentInfo);
 
         if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_SUBOPTIMAL_KHR || m_Window.WasFramebufferResized())
@@ -272,7 +269,7 @@ namespace Editor {
             {
                 if (ImGui::BeginMenu("File"))
                 {
-                    if (ImGui::MenuItem("New Project", "Ctrl+N")) {  }
+                    if (ImGui::MenuItem("New Project", "Ctrl+N")) {}
                     if (ImGui::MenuItem("Open Project", "Ctrl+O"))
                     {
                         NFD::Guard nfdGuard;
@@ -287,7 +284,7 @@ namespace Editor {
                             LoadProjectFromPath(projectDirectory);
                             NFD::FreePath(outPath);
                         }
-                        else if (result == NFD_CANCEL) {  }
+                        else if (result == NFD_CANCEL) {}
                         else
                         {
                             std::cerr << "Error: " << NFD::GetError() << std::endl;
@@ -295,21 +292,21 @@ namespace Editor {
                     }
                     if (ImGui::BeginMenu("Recent Projects"))
                     {
-                        if (ImGui::MenuItem("Test Item 1")) {  }
-                        if (ImGui::MenuItem("Test Item 2")) {  }
+                        if (ImGui::MenuItem("Test Item 1")) {}
+                        if (ImGui::MenuItem("Test Item 2")) {}
                         ImGui::EndMenu();
                     }
                     ImGui::Separator();
 
-                    if (ImGui::MenuItem("New Scene", "Ctrl+Shift+N")) {  }
-                    if (ImGui::MenuItem("Open Scene", "Ctrl+Shift+O")) {  }
-                    if (ImGui::MenuItem("Save Scene", "Ctrl+S")) {  }
-                    if (ImGui::MenuItem("Save Scene As", "Ctrl+Shift+S")) {  }
-                    if (ImGui::MenuItem("Save All", "Ctrl+Alt+S")) {  }
+                    if (ImGui::MenuItem("New Scene", "Ctrl+Shift+N")) {}
+                    if (ImGui::MenuItem("Open Scene", "Ctrl+Shift+O")) {}
+                    if (ImGui::MenuItem("Save Scene", "Ctrl+S")) {}
+                    if (ImGui::MenuItem("Save Scene As", "Ctrl+Shift+S")) {}
+                    if (ImGui::MenuItem("Save All", "Ctrl+Alt+S")) {}
                     ImGui::Separator();
 
-                    if (ImGui::MenuItem("Build Settings", "Ctrl+Shift+B")) {  }
-                    if (ImGui::MenuItem("Export Asset")) {  }
+                    if (ImGui::MenuItem("Build Settings", "Ctrl+Shift+B")) {}
+                    if (ImGui::MenuItem("Export Asset")) {}
                     ImGui::Separator();
 
                     if (ImGui::MenuItem("Exit", "Alt+F4")) { m_IsRunning = false; }
@@ -318,23 +315,23 @@ namespace Editor {
 
                 if (ImGui::BeginMenu("Edit"))
                 {
-                    if (ImGui::MenuItem("Undo", "Ctrl+Z")) {  }
-                    if (ImGui::MenuItem("Redo", "Ctrl+Y")) {  }
+                    if (ImGui::MenuItem("Undo", "Ctrl+Z")) {}
+                    if (ImGui::MenuItem("Redo", "Ctrl+Y")) {}
                     ImGui::Separator();
 
-                    if (ImGui::MenuItem("Cut", "Ctrl+X")) {  }
-                    if (ImGui::MenuItem("Copy", "Ctrl+C")) {  }
-                    if (ImGui::MenuItem("Paste", "Ctrl+V")) {  }
-                    if (ImGui::MenuItem("Duplicate", "Ctrl+D")) {  }
-                    if (ImGui::MenuItem("Delete", "Del")) {  }
+                    if (ImGui::MenuItem("Cut", "Ctrl+X")) {}
+                    if (ImGui::MenuItem("Copy", "Ctrl+C")) {}
+                    if (ImGui::MenuItem("Paste", "Ctrl+V")) {}
+                    if (ImGui::MenuItem("Duplicate", "Ctrl+D")) {}
+                    if (ImGui::MenuItem("Delete", "Del")) {}
                     ImGui::Separator();
 
-                    if (ImGui::MenuItem("Select All", "Ctrl+A")) {  }
-                    if (ImGui::MenuItem("Deselect All", "Escape")) {  }
+                    if (ImGui::MenuItem("Select All", "Ctrl+A")) {}
+                    if (ImGui::MenuItem("Deselect All", "Escape")) {}
                     ImGui::Separator();
 
-                    if (ImGui::MenuItem("Project Settings")) {  } // Open a dedicated window for input, graphics, audio, physics settings
-                    if (ImGui::MenuItem("Editor Preferences")) {  } // Open a dedicated window for theme, keybindings, layout defaults
+                    if (ImGui::MenuItem("Project Settings")) {}   // Open a dedicated window for input, graphics, audio, physics settings
+                    if (ImGui::MenuItem("Editor Preferences")) {} // Open a dedicated window for theme, keybindings, layout defaults
                     ImGui::EndMenu();
                 }
 
@@ -343,7 +340,7 @@ namespace Editor {
                     if (ImGui::BeginMenu("Layouts"))
                     {
                         if (ImGui::MenuItem("Default Layout")) { resetLayoutRequested = true; }
-                        if (ImGui::MenuItem("Scripting Layout")) {  }
+                        if (ImGui::MenuItem("Scripting Layout")) {}
                         ImGui::EndMenu();
                     }
                     if (ImGui::BeginMenu("Panels"))
@@ -358,37 +355,37 @@ namespace Editor {
                     }
                     ImGui::Separator();
 
-                    if (ImGui::MenuItem("Toggle Fullscreen", "F11")) {  }
+                    if (ImGui::MenuItem("Toggle Fullscreen", "F11")) {}
                     ImGui::EndMenu();
                 }
 
                 if (ImGui::BeginMenu("Entity"))
                 {
-                    if (ImGui::MenuItem("Create Empty", "Ctrl+Shift+E")) {  }
+                    if (ImGui::MenuItem("Create Empty", "Ctrl+Shift+E")) {}
                     ImGui::Separator();
 
                     if (ImGui::BeginMenu("2D Sprites"))
                     {
-                        if (ImGui::MenuItem("Square")) {  }
-                        if (ImGui::MenuItem("Circle")) {  }
-                        if (ImGui::MenuItem("Custom Texture")) {  }
+                        if (ImGui::MenuItem("Square")) {}
+                        if (ImGui::MenuItem("Circle")) {}
+                        if (ImGui::MenuItem("Custom Texture")) {}
                         ImGui::EndMenu();
                     }
                     if (ImGui::BeginMenu("Tilemap"))
                     {
-                        if (ImGui::MenuItem("Rectangular Tilemap")) {  }
-                        if (ImGui::MenuItem("Isometric Tilemap")) {  }
+                        if (ImGui::MenuItem("Rectangular Tilemap")) {}
+                        if (ImGui::MenuItem("Isometric Tilemap")) {}
                         ImGui::EndMenu();
                     }
                     if (ImGui::BeginMenu("Lights"))
                     {
-                        if (ImGui::MenuItem("Point Light")) {  }
-                        if (ImGui::MenuItem("Global / Ambient Light")) {  }
-                        if (ImGui::MenuItem("Spotlight")) {  }
+                        if (ImGui::MenuItem("Point Light")) {}
+                        if (ImGui::MenuItem("Global / Ambient Light")) {}
+                        if (ImGui::MenuItem("Spotlight")) {}
                         ImGui::EndMenu();
                     }
-                    if (ImGui::MenuItem("2D Camera")) {  }
-                    if (ImGui::MenuItem("Audio Source")) {  }
+                    if (ImGui::MenuItem("2D Camera")) {}
+                    if (ImGui::MenuItem("Audio Source")) {}
                     ImGui::EndMenu();
                 }
 
@@ -396,34 +393,34 @@ namespace Editor {
                 {
                     if (ImGui::BeginMenu("Rendering"))
                     {
-                        if (ImGui::MenuItem("Sprite Renderer")) {  }
-                        if (ImGui::MenuItem("Tilemap Renderer")) {  }
-                        if (ImGui::MenuItem("Sorting Group")) {  }
+                        if (ImGui::MenuItem("Sprite Renderer")) {}
+                        if (ImGui::MenuItem("Tilemap Renderer")) {}
+                        if (ImGui::MenuItem("Sorting Group")) {}
                         ImGui::EndMenu();
                     }
                     if (ImGui::BeginMenu("2D Physics"))
                     {
-                        if (ImGui::MenuItem("RigidBody 2D")) {  }
-                        if (ImGui::MenuItem("Box Collider 2D")) {  }
-                        if (ImGui::MenuItem("Circle Collider 2D")) {  }
-                        if (ImGui::MenuItem("Polygon Collider 2D")) {  }
+                        if (ImGui::MenuItem("RigidBody 2D")) {}
+                        if (ImGui::MenuItem("Box Collider 2D")) {}
+                        if (ImGui::MenuItem("Circle Collider 2D")) {}
+                        if (ImGui::MenuItem("Polygon Collider 2D")) {}
                         ImGui::EndMenu();
                     }
                     if (ImGui::BeginMenu("Animation"))
                     {
-                        if (ImGui::MenuItem("Animator 2D")) {  }
-                        if (ImGui::MenuItem("Sprite Sheet Player")) {  }
+                        if (ImGui::MenuItem("Animator 2D")) {}
+                        if (ImGui::MenuItem("Sprite Sheet Player")) {}
                         ImGui::EndMenu();
                     }
                     if (ImGui::BeginMenu("Audio"))
                     {
-                        if (ImGui::MenuItem("Audio Source 2D")) {  }
-                        if (ImGui::MenuItem("Audio Listener")) {  }
+                        if (ImGui::MenuItem("Audio Source 2D")) {}
+                        if (ImGui::MenuItem("Audio Listener")) {}
                         ImGui::EndMenu();
                     }
                     if (ImGui::BeginMenu("Scripts"))
                     {
-                        if (ImGui::MenuItem("Attach Script")) {  }
+                        if (ImGui::MenuItem("Attach Script")) {}
                         ImGui::EndMenu();
                     }
                     ImGui::EndMenu();
@@ -431,22 +428,22 @@ namespace Editor {
 
                 if (ImGui::BeginMenu("Tools"))
                 {
-                    if (ImGui::MenuItem("Tile Palette Editor")) {  }
-                    if (ImGui::MenuItem("Sprite Editor")) {  }
+                    if (ImGui::MenuItem("Tile Palette Editor")) {}
+                    if (ImGui::MenuItem("Sprite Editor")) {}
                     ImGui::Separator();
 
-                    if (ImGui::MenuItem("Recompile Scripts / Shaders", "F5")) {  }
+                    if (ImGui::MenuItem("Recompile Scripts / Shaders", "F5")) {}
                     ImGui::MenuItem("ImGui Metrics", nullptr, &showMetricsWindow);
                     ImGui::EndMenu();
                 }
 
                 if (ImGui::BeginMenu("Help"))
                 {
-                    if (ImGui::MenuItem("Engine Documentation")) {  }
+                    if (ImGui::MenuItem("Engine Documentation")) {}
                     ImGui::MenuItem("ImGui Demo Window", nullptr, &showDemoWindow);
                     ImGui::Separator();
 
-                    if (ImGui::MenuItem("About Daedalus Engine")) {  }
+                    if (ImGui::MenuItem("About Daedalus Engine")) {}
                     ImGui::EndMenu();
                 }
 
@@ -460,10 +457,10 @@ namespace Editor {
             ImGui::SetNextWindowViewport(viewport->ID);
 
             ImGuiWindowFlags hostWindowFlags =
-                        ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse |
-                        ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
-                        ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoNavFocus |
-                        ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoBackground;
+                ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse |
+                ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
+                ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoNavFocus |
+                ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoBackground;
 
             ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.0f);
             ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
@@ -564,8 +561,7 @@ namespace Editor {
                             m_ViewportTextureID = reinterpret_cast<ImTextureID>(ImGui_ImplVulkan_AddTexture(
                                 offscreenTarget.Sampler,
                                 offscreenTarget.ImageView,
-                                VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL
-                            ));
+                                VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL));
 
                             m_CurrentViewportImageView = offscreenTarget.ImageView;
                         }

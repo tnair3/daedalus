@@ -39,7 +39,7 @@ namespace Daedalus {
     void EditorWindow::SwapBuffers()
     {
         // Only needed for OpenGL; for Vulkan, handle this via the Swapchain
-        // glfwSwapBuffers(m_Window); 
+        // glfwSwapBuffers(m_Window);
     }
 
     void EditorWindow::SetTitle(const std::string& title)
