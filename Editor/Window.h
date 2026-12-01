@@ -26,7 +26,7 @@ namespace Daedalus {
             [[nodiscard]] GLFWwindow* GetNativeWindow() const { return m_Window; }
 
         private:
-            GLFWwindow* m_Window;
+            GLFWwindow* m_Window = nullptr;
             bool m_FramebufferResized = false;
 
             static void FramebufferResizeCallback(GLFWwindow* window, int width, int height);

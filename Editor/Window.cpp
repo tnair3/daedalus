@@ -21,7 +21,7 @@ namespace Daedalus {
 
         if (!m_Window)
         {
-            std::cerr << "Failed to create GLFW window!" << std::endl;
+            throw std::runtime_error("Failed to create GLFW window!");
             glfwTerminate();
         }
     }

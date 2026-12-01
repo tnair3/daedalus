@@ -18,8 +18,8 @@ namespace Editor {
         private:
             bool m_IsRunning;
 
-            Daedalus::EngineCore m_engine;
             Daedalus::EditorWindow m_Window;
+            Daedalus::EngineCore m_engine;
             VkCommandPool m_ImGuiCommandPool = VK_NULL_HANDLE;
             VkCommandBuffer m_ImGuiCommandBuffer = VK_NULL_HANDLE;
             ImTextureID m_ViewportTextureID = 0;
