@@ -44,8 +44,6 @@ namespace Daedalus {
         instanceInfo.enabledLayerCount = 1;
         instanceInfo.ppEnabledLayerNames = validationLayers;
 
-        vkCreateInstance(&instanceInfo, nullptr, &m_GraphicsContext.Instance);
-
         if (vkCreateInstance(&instanceInfo, nullptr, &m_GraphicsContext.Instance) != VK_SUCCESS || m_GraphicsContext.Instance == VK_NULL_HANDLE)
         {
             throw std::runtime_error("Vulkan Bootstrap Error: Failed to create Vulkan instance!");
